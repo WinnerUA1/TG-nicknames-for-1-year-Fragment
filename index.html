@@ -421,6 +421,106 @@
 
     .hidden { display: none !important; }
 
+    /* Channel Subscribe Gate Modal */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(7, 10, 18, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-modal {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #141c2e 0%, #0f1524 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .gate-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0098ea, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 10px 26px rgba(0, 152, 234, 0.35);
+    }
+
+    .gate-channel {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 152, 234, 0.14);
+      border: 1px solid rgba(0, 152, 234, 0.32);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .gate-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .gate-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gate-actions .btn {
+      width: 100%;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.28);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .brand-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .brand-footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand-footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 560px) {
       .wallet-row { flex-direction: column; }
       .btn { width: 100%; }
@@ -429,6 +529,26 @@
   </style>
 </head>
 <body>
+  <!-- Subscribe Gate -->
+  <div id="subGate" class="gate-overlay hidden">
+    <div class="gate-modal">
+      <div class="gate-icon">✈️</div>
+      <div class="gate-channel">@SternImprove</div>
+      <h2 class="gate-title">Подпишись на канал, чтобы открыть доступ</h2>
+      <p class="gate-desc">
+        Инструмент полностью бесплатный. Подпишись на наш Telegram-канал <strong>@SternImprove</strong>, чтобы разблокировать выставление NFT-ников на 1 год.
+      </p>
+      <div class="gate-actions">
+        <a id="gateSubBtn" class="btn btn-primary" href="https://t.me/SternImprove" target="_blank" rel="noopener">
+          1. Подписаться на @SternImprove ↗
+        </a>
+        <button id="gateCheckBtn" class="btn btn-secondary" type="button" disabled>
+          2. Я подписался — открыть доступ
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="header">
       <div class="badge">
@@ -509,6 +629,10 @@
       <code>app.tonkeeper.com/transfer/...</code> напрямую на смарт-контракт твоего NFT (газ 0.05 TON, остаток возвращается).
       При покупке 95% суммы моментально поступает на указанный тобой кошелёк (5% — стандартное роялті Fragment).
     </section>
+
+    <footer class="brand-footer">
+      Инструмент от канала <a href="https://t.me/SternImprove" target="_blank" rel="noopener">@SternImprove</a>
+    </footer>
   </div>
 
   <script>
@@ -1119,6 +1243,48 @@
       state.search = searchInput.value;
       renderGrid();
     });
+
+    // =========================================================================
+    // Subscribe Gate (@SternImprove)
+    // =========================================================================
+    (() => {
+      const STORAGE_KEY = 'stern_improve_sub_v1';
+      const gate = document.getElementById('subGate');
+      const subBtn = document.getElementById('gateSubBtn');
+      const checkBtn = document.getElementById('gateCheckBtn');
+
+      if (localStorage.getItem(STORAGE_KEY) === '1') {
+        return;
+      }
+
+      gate.classList.remove('hidden');
+      let started = false;
+
+      subBtn.addEventListener('click', () => {
+        if (started) return;
+        started = true;
+        let sec = 3;
+        checkBtn.textContent = `Проверяем подписку... (${sec}с)`;
+
+        const timer = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            checkBtn.textContent = `Проверяем подписку... (${sec}с)`;
+          } else {
+            clearInterval(timer);
+            checkBtn.disabled = false;
+            checkBtn.className = 'btn btn-success';
+            checkBtn.textContent = '✅ Я подписался — открыть доступ';
+          }
+        }, 1000);
+      });
+
+      checkBtn.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, '1');
+        gate.classList.add('hidden');
+        walletInput.focus();
+      });
+    })();
   </script>
 </body>
 </html>
