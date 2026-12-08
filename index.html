@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fragment 1-Year Lister — Выставить Telegram NFT-ник на год</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #121826;
+      --bg-card-hover: #172033;
+      --bg-input: #0d1320;
+      --border: #232f46;
+      --border-focus: #38bdf8;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #0098ea;
+      --accent-hover: #0ea5e9;
+      --accent-glow: rgba(0, 152, 234, 0.25);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(0, 152, 234, 0.16), transparent 60%),
+        radial-gradient(700px 450px at 90% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 28px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 152, 234, 0.12);
+      border: 1px solid rgba(0, 152, 234, 0.3);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .wallet-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, opacity 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0098ea, #0284c7);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 152, 234, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0ea5e9, #0098ea);
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #273549; }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mode bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .search-box {
+      max-width: 260px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-box input {
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    .stats {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Status / Error */
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error { background: var(--red-bg); border: 1px solid rgba(239, 68, 68, 0.3); color: #fecaca; }
+    .alert-info { background: rgba(0, 152, 234, 0.1); border: 1px solid rgba(0, 152, 234, 0.25); color: #bae6fd; }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .nft-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .nft-card:hover {
+      border-color: #334669;
+      background: var(--bg-card-hover);
+    }
+
+    .nft-card.done {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .nft-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nft-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .nft-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-sale { background: var(--amber-bg); color: #fcd34d; }
+    .tag-done { background: var(--green-bg); color: #86efac; }
+    .tag-free { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; }
+
+    .price-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-group input {
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .net-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn-primary { flex: 1; }
+
+    /* Conveyor mode */
+    .conveyor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .conveyor-progress {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0098ea, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .conveyor-name {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+
+    .conveyor-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .conveyor-input-row {
+      display: flex;
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto 10px;
+    }
+
+    .conveyor-input-row input {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .conveyor-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    /* Footer security info */
+    .security-box {
+      margin-top: 28px;
+      background: rgba(34, 197, 94, 0.06);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .security-box strong { color: #86efac; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .wallet-row { flex-direction: column; }
+      .btn { width: 100%; }
+      .card-actions .btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        TON Smart Contract • Telemint (0x487a8e81)
+      </div>
+      <h1>Выставить NFT-ник на Fragment на 1 год</h1>
+      <p class="subtitle">
+        Вставь адрес своего TON-кошелька — сервис загрузит твои коллекционные Telegram-ники и сгенерирует официальные ссылки для Tonkeeper с фиксированной ценой (мгновенный выкуп без ставок).
+      </p>
+    </header>
+
+    <!-- Wallet & Settings -->
+    <section class="panel">
+      <label class="field-label" for="walletInput">Твой TON-кошелёк (владелец NFT и получатель оплаты)</label>
+      <div class="wallet-row">
+        <div class="input-wrap">
+          <input
+            id="walletInput"
+            type="text"
+            placeholder="Вставь адрес кошелька: UQ... или EQ..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="loadBtn" class="btn btn-primary" type="button">
+          Загрузить мои ники
+        </button>
+      </div>
+
+      <div class="settings-row">
+        <div>
+          <label class="field-label" for="durationSelect">Срок размещения</label>
+          <select id="durationSelect">
+            <option value="31536000" selected>365 дней (1 год — максимум контракта)</option>
+            <option value="15552000">180 дней (полгода)</option>
+            <option value="7776000">90 дней (3 месяца)</option>
+            <option value="2592000">30 дней (1 месяц)</option>
+            <option value="604800">7 дней (стандарт)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="modeSelect">Тип продажи</label>
+          <select id="modeSelect">
+            <option value="fixed" selected>Фиксированная цена (мгновенный выкуп)</option>
+            <option value="auction">Аукцион со стартовой ставкой</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="statusAlert" class="alert"></div>
+    </section>
+
+    <!-- Main workspace (hidden until loaded) -->
+    <section id="workspace" class="hidden">
+      <div class="toolbar">
+        <div class="tabs">
+          <button id="tabConveyor" class="tab active" type="button">⚡ Конвейер (по одному)</button>
+          <button id="tabGrid" class="tab" type="button">📋 Все ники списком</button>
+        </div>
+        <div class="search-box" id="searchWrap">
+          <input id="searchInput" type="text" placeholder="Поиск ника..." />
+        </div>
+        <div id="statsText" class="stats"></div>
+      </div>
+
+      <!-- Conveyor view -->
+      <div id="conveyorView"></div>
+
+      <!-- Grid view -->
+      <div id="gridView" class="grid hidden"></div>
+    </section>
+
+    <!-- Security note -->
+    <section class="security-box">
+      <strong>🔒 Безопасно и без seed-фразы:</strong> этот файл работает полностью локально в твоём браузере.
+      Он никогда не запрашивает приватный ключ или 24 слова — он лишь формирует стандартную ссылку
+      <code>app.tonkeeper.com/transfer/...</code> напрямую на смарт-контракт твоего NFT (газ 0.05 TON, остаток возвращается).
+      При покупке 95% суммы моментально поступает на указанный тобой кошелёк (5% — стандартное роялті Fragment).
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Pure-JS TON Address & BOC Encoder (Zero external dependencies)
+    // Verified byte-for-byte identical to @ton/core
+    // =========================================================================
+    const TonCodec = (() => {
+      // CRC16-CCITT (XModem) for TON friendly addresses
+      function crc16(bytes) {
+        let crc = 0;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i] << 8;
+          for (let j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+          }
+        }
+        return crc;
+      }
+
+      // CRC32C (Castagnoli) for TON BOC checksum
+      const crc32cTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let j = 0; j < 8; j++) {
+          c = (c & 1) ? (0x82f63b78 ^ (c >>> 1)) : (c >>> 1);
+        }
+        crc32cTable[i] = c >>> 0;
+      }
+      function crc32c(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          crc = crc32cTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      function base64UrlToBytes(str) {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function bytesToBase64Url(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function parseAddress(input) {
+        const s = input.trim();
+        // Raw format: workchain:64hex
+        if (s.includes(':')) {
+          const [wcStr, hex] = s.split(':');
+          const workchain = Number(wcStr);
+          if (!Number.isInteger(workchain) || !/^[0-9a-fA-F]{64}$/.test(hex)) {
+            throw new Error('Неверный формат raw-адреса TON');
+          }
+          const hash = new Uint8Array(32);
+          for (let i = 0; i < 32; i++) {
+            hash[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+          }
+          return { workchain, hash };
+        }
+        // Friendly format (base64 / base64url, 36 bytes)
+        const bytes = base64UrlToBytes(s);
+        if (bytes.length !== 36) {
+          throw new Error('Неверная длина адреса TON');
+        }
+        const expectedCrc = crc16(bytes.subarray(0, 34));
+        const actualCrc = (bytes[34] << 8) | bytes[35];
+        if (expectedCrc !== actualCrc) {
+          throw new Error('Ошибка контрольной суммы адреса TON');
+        }
+        const wcByte = bytes[1];
+        const workchain = wcByte === 0xff ? -1 : wcByte;
+        const hash = bytes.slice(2, 34);
+        return { workchain, hash };
+      }
+
+      function formatFriendly(addr, bounceable = true) {
+        const out = new Uint8Array(36);
+        out[0] = bounceable ? 0x11 : 0x51;
+        out[1] = addr.workchain < 0 ? 0xff : (addr.workchain & 0xff);
+        out.set(addr.hash, 2);
+        const c = crc16(out.subarray(0, 34));
+        out[34] = (c >> 8) & 0xff;
+        out[35] = c & 0xff;
+        return bytesToBase64Url(out);
+      }
+
+      function toNano(amountStr) {
+        const clean = String(amountStr).trim().replace(',', '.');
+        if (!/^\d+(\.\d+)?$/.test(clean)) throw new Error('Неверная сумма TON');
+        const [whole, frac = ''] = clean.split('.');
+        if (frac.length > 9) throw new Error('Максимум 9 знаков после запятой');
+        const padded = frac.padEnd(9, '0');
+        return BigInt(whole) * 1000000000n + BigInt(padded);
+      }
+
+      class CellBuilder {
+        constructor() {
+          this.bits = [];
+          this.refs = [];
+        }
+        storeBit(b) {
+          this.bits.push(b ? 1 : 0);
+          return this;
+        }
+        storeUint(value, bitLen) {
+          const v = BigInt(value);
+          for (let i = bitLen - 1; i >= 0; i--) {
+            this.bits.push(Number((v >> BigInt(i)) & 1n));
+          }
+          return this;
+        }
+        storeInt(value, bitLen) {
+          let v = BigInt(value);
+          if (v < 0n) v = (1n << BigInt(bitLen)) + v;
+          return this.storeUint(v, bitLen);
+        }
+        storeBytes(bytes) {
+          for (let i = 0; i < bytes.length; i++) {
+            this.storeUint(bytes[i], 8);
+          }
+          return this;
+        }
+        storeCoins(nanoBigInt) {
+          const v = BigInt(nanoBigInt);
+          if (v === 0n) {
+            this.storeUint(0, 4);
+            return this;
+          }
+          let hex = v.toString(16);
+          if (hex.length % 2 !== 0) hex = '0' + hex;
+          const byteLen = hex.length / 2;
+          this.storeUint(byteLen, 4);
+          for (let i = 0; i < byteLen; i++) {
+            this.storeUint(parseInt(hex.slice(i * 2, i * 2 + 2), 16), 8);
+          }
+          return this;
+        }
+        storeAddress(addr) {
+          // addr_std$10 anycast:(Maybe Anycast)=0 workchain_id:int8 address:bits256
+          this.storeUint(2, 2); // 10
+          this.storeBit(0);     // no anycast
+          this.storeInt(addr.workchain, 8);
+          this.storeBytes(addr.hash);
+          return this;
+        }
+        storeRef(cell) {
+          this.refs.push(cell);
+          return this;
+        }
+        endCell() {
+          return { bits: this.bits.slice(), refs: this.refs.slice() };
+        }
+      }
+
+      function serializeCellData(cell) {
+        const bitLen = cell.bits.length;
+        const d1 = cell.refs.length; // ordinary cell, level 0
+        const d2 = Math.floor(bitLen / 8) + Math.ceil(bitLen / 8);
+        const fullBytes = Math.ceil(bitLen / 8);
+        const data = new Uint8Array(fullBytes);
+        for (let i = 0; i < bitLen; i++) {
+          if (cell.bits[i]) {
+            data[i >> 3] |= 1 << (7 - (i & 7));
+          }
+        }
+        if (bitLen % 8 !== 0) {
+          // Augmentation bit (1 followed by 0s)
+          data[bitLen >> 3] |= 1 << (7 - (bitLen & 7));
+        }
+        return { d1, d2, data };
+      }
+
+      function toBocBase64Url(rootCell) {
+        // Topological order (root first, then refs) — works for our small DAG trees
+        const list = [];
+        const indexMap = new Map();
+        function collect(c) {
+          if (indexMap.has(c)) return;
+          indexMap.set(c, list.length);
+          list.push(c);
+          for (const r of c.refs) collect(r);
+        }
+        collect(rootCell);
+
+        const encodedCells = list.map((c) => {
+          const { d1, d2, data } = serializeCellData(c);
+          const buf = new Uint8Array(2 + data.length + c.refs.length);
+          buf[0] = d1;
+          buf[1] = d2;
+          buf.set(data, 2);
+          for (let i = 0; i < c.refs.length; i++) {
+            buf[2 + data.length + i] = indexMap.get(c.refs[i]);
+          }
+          return buf;
+        });
+
+        const totCellsSize = encodedCells.reduce((acc, b) => acc + b.length, 0);
+        const offBytes = totCellsSize < 256 ? 1 : 2;
+        const headerLen = 4 + 1 + 1 + 1 + 1 + 1 + offBytes + 1;
+        const totalWithoutCrc = headerLen + totCellsSize;
+        const out = new Uint8Array(totalWithoutCrc + 4);
+
+        let p = 0;
+        // Magic: b5ee9c72
+        out[p++] = 0xb5; out[p++] = 0xee; out[p++] = 0x9c; out[p++] = 0x72;
+        // Flags: has_idx=0, has_crc32c=1, has_cache_bits=0, flags=0, size=1 => 0x41
+        out[p++] = 0x41;
+        out[p++] = offBytes;
+        out[p++] = list.length; // cells (1 byte)
+        out[p++] = 1;           // roots (1 byte)
+        out[p++] = 0;           // absent (1 byte)
+        if (offBytes === 1) {
+          out[p++] = totCellsSize;
+        } else {
+          out[p++] = (totCellsSize >> 8) & 0xff;
+          out[p++] = totCellsSize & 0xff;
+        }
+        out[p++] = 0; // root index 0
+
+        for (const cb of encodedCells) {
+          out.set(cb, p);
+          p += cb.length;
+        }
+
+        const crc = crc32c(out.subarray(0, totalWithoutCrc));
+        // Little-endian CRC32C
+        out[p++] = crc & 0xff;
+        out[p++] = (crc >>> 8) & 0xff;
+        out[p++] = (crc >>> 16) & 0xff;
+        out[p++] = (crc >>> 24) & 0xff;
+
+        return bytesToBase64Url(out);
+      }
+
+      return { parseAddress, formatFriendly, toNano, CellBuilder, toBocBase64Url };
+    })();
+
+    // =========================================================================
+    // Telemint Payload Builders
+    // =========================================================================
+    const OP_START_AUCTION = 0x487a8e81;
+    const OP_CANCEL_AUCTION = 0x371638ae;
+    const GAS_NANO = '50000000'; // 0.05 TON
+
+    function buildStartAuctionLink({ nftAddress, beneficiaryAddress, priceTon, durationSec, isFixed }) {
+      const nft = TonCodec.parseAddress(nftAddress);
+      const beneficiary = TonCodec.parseAddress(beneficiaryAddress);
+      const minBid = TonCodec.toNano(priceTon);
+      const maxBid = isFixed ? minBid : 0n;
+
+      const configCell = new TonCodec.CellBuilder()
+        .storeAddress(beneficiary)
+        .storeCoins(minBid)
+        .storeCoins(maxBid)
+        .storeUint(5, 8)          // min_bid_step: 5%
+        .storeUint(3600, 32)      // min_extend_time: 1h
+        .storeUint(durationSec, 32)
+        .endCell();
+
+      const bodyCell = new TonCodec.CellBuilder()
+        .storeUint(OP_START_AUCTION, 32)
+        .storeUint(BigInt(Date.now()), 64)
+        .storeRef(configCell)
+        .endCell();
+
+      const bin = TonCodec.toBocBase64Url(bodyCell);
+      const nftFriendly = TonCodec.formatFriendly(nft, true);
+      return `https://app.tonkeeper.com/transfer/${nftFriendly}?amount=${GAS_NANO}&bin=${bin}`;
+    }
+
+    function buildCancelAuctionLink(nftAddress) {
+      const nft = TonCodec.parseAddress(nftAddress);
+      const bodyCell = new TonCodec.CellBuilder()
+        .storeUint(OP_CANCEL_AUCTION, 32)
+        .storeUint(BigInt(Date.now()), 64)
+        .endCell();
+
+      const bin = TonCodec.toBocBase64Url(bodyCell);
+      const nftFriendly = TonCodec.formatFriendly(nft, true);
+      return `https://app.tonkeeper.com/transfer/${nftFriendly}?amount=${GAS_NANO}&bin=${bin}`;
+    }
+
+    // =========================================================================
+    // UI State & Logic
+    // =========================================================================
+    const state = {
+      wallet: '',
+      usernames: [],
+      doneSet: new Set(),
+      conveyorIdx: 0,
+      activeTab: 'conveyor',
+      search: '',
+    };
+
+    const walletInput = document.getElementById('walletInput');
+    const loadBtn = document.getElementById('loadBtn');
+    const durationSelect = document.getElementById('durationSelect');
+    const modeSelect = document.getElementById('modeSelect');
+    const statusAlert = document.getElementById('statusAlert');
+    const workspace = document.getElementById('workspace');
+    const tabConveyor = document.getElementById('tabConveyor');
+    const tabGrid = document.getElementById('tabGrid');
+    const searchWrap = document.getElementById('searchWrap');
+    const searchInput = document.getElementById('searchInput');
+    const statsText = document.getElementById('statsText');
+    const conveyorView = document.getElementById('conveyorView');
+    const gridView = document.getElementById('gridView');
+
+    function showAlert(msg, type = 'info') {
+      statusAlert.textContent = msg;
+      statusAlert.className = `alert show alert-${type}`;
+    }
+
+    function hideAlert() {
+      statusAlert.className = 'alert';
+    }
+
+    async function loadUsernames() {
+      const rawWallet = walletInput.value.trim();
+      if (!rawWallet) {
+        showAlert('Вставь адрес своего TON-кошелька (например, UQ... или EQ...).', 'error');
+        walletInput.focus();
+        return;
+      }
+
+      try {
+        TonCodec.parseAddress(rawWallet);
+      } catch (e) {
+        showAlert(`Некорректный адрес TON-кошелька: ${e.message}`, 'error');
+        return;
+      }
+
+      hideAlert();
+      loadBtn.disabled = true;
+      loadBtn.textContent = 'Загружаю...';
+
+      try {
+        const res = await fetch(`https://tonapi.io/v2/accounts/${encodeURIComponent(rawWallet)}/nfts?limit=100`);
+        if (!res.ok) throw new Error(`TonAPI вернул статус ${res.status}`);
+        const data = await res.json();
+
+        const list = (data.nft_items || [])
+          .filter((n) => n.collection && n.collection.name === 'Telegram Usernames')
+          .map((n) => ({
+            name: (n.metadata && n.metadata.name) || n.dns || n.address,
+            address: n.address,
+            sale: n.sale && n.sale.price ? `${Number(n.sale.price.value) / 1e9} TON` : null,
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        state.wallet = rawWallet;
+        state.usernames = list;
+        state.doneSet.clear();
+        state.conveyorIdx = 0;
+
+        if (list.length === 0) {
+          workspace.classList.add('hidden');
+          showAlert('На этом кошельке не найдено коллекционных NFT-никнеймов Telegram.', 'info');
+          return;
+        }
+
+        workspace.classList.remove('hidden');
+        render();
+      } catch (err) {
+        showAlert(`Ошибка загрузки: ${err.message}. Проверь интернет или адрес кошелька.`, 'error');
+      } finally {
+        loadBtn.disabled = false;
+        loadBtn.textContent = 'Загрузить мои ники';
+      }
+    }
+
+    function updateStats() {
+      statsText.textContent = `Ников: ${state.usernames.length} • Выставлено в сессии: ${state.doneSet.size}`;
+    }
+
+    function render() {
+      updateStats();
+      if (state.activeTab === 'conveyor') {
+        conveyorView.classList.remove('hidden');
+        gridView.classList.add('hidden');
+        searchWrap.classList.add('hidden');
+        renderConveyor();
+      } else {
+        conveyorView.classList.add('hidden');
+        gridView.classList.remove('hidden');
+        searchWrap.classList.remove('hidden');
+        renderGrid();
+      }
+    }
+
+    function renderConveyor() {
+      const total = state.usernames.length;
+      if (state.conveyorIdx >= total) {
+        conveyorView.innerHTML = `
+          <div class="conveyor-card">
+            <div class="conveyor-progress">Готово!</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="conveyor-name">🎉 Все ${total} ников пройдены</div>
+            <p class="conveyor-sub">Выставлено в этой сессии: ${state.doneSet.size}</p>
+            <div class="conveyor-actions">
+              <button class="btn btn-primary" id="restartConveyor" type="button">Пройти заново</button>
+              <button class="btn btn-secondary" id="goToGrid" type="button">Открыть списком</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('restartConveyor').onclick = () => {
+          state.conveyorIdx = 0;
+          renderConveyor();
+        };
+        document.getElementById('goToGrid').onclick = () => switchTab('grid');
+        return;
+      }
+
+      const item = state.usernames[state.conveyorIdx];
+      const pct = Math.round(((state.conveyorIdx) / total) * 100);
+      const slug = item.name.replace(/^@/, '');
+      const statusBadge = item.sale
+        ? `<span class="nft-tag tag-sale">уже на продаже: ${item.sale}</span>`
+        : state.doneSet.has(item.address)
+          ? `<span class="nft-tag tag-done">ссылка открыта</span>`
+          : '';
+
+      conveyorView.innerHTML = `
+        <div class="conveyor-card">
+          <div class="conveyor-progress">Ник ${state.conveyorIdx + 1} из ${total}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="conveyor-name">${item.name}</div>
+          <div class="conveyor-sub">
+            ${statusBadge}
+            <a href="https://fragment.com/username/${slug}" target="_blank" rel="noopener" style="color:#7dd3fc;margin-left:6px;">Открыть на Fragment ↗</a>
+          </div>
+          <div class="conveyor-input-row">
+            <input id="convPrice" type="number" step="any" min="1" placeholder="Цена в TON (напр. 500)" />
+            <button id="convListBtn" class="btn btn-primary" type="button">Выставить →</button>
+          </div>
+          <div id="convNet" class="net-hint">Нажми Enter с ценой — откроется Tonkeeper и сразу перейдёт к следующему нику</div>
+          <div class="conveyor-actions">
+            <button id="convPrev" class="btn btn-secondary btn-sm" type="button" ${state.conveyorIdx === 0 ? 'disabled' : ''}>← Назад</button>
+            <button id="convSkip" class="btn btn-secondary btn-sm" type="button">Пропустить →</button>
+            <button id="convCancel" class="btn btn-danger btn-sm" type="button">Снять с продажи</button>
+          </div>
+        </div>
+      `;
+
+      const priceEl = document.getElementById('convPrice');
+      const netEl = document.getElementById('convNet');
+      const listBtn = document.getElementById('convListBtn');
+
+      priceEl.focus();
+      priceEl.addEventListener('input', () => {
+        const v = Number(priceEl.value);
+        if (v > 0) {
+          const days = Math.round(Number(durationSelect.value) / 86400);
+          netEl.textContent = `На руки: ~${(v * 0.95).toFixed(2)} TON (минус 5% роялти) • Срок: ${days} дн.`;
+        } else {
+          netEl.textContent = 'Нажми Enter с ценой — откроется Tonkeeper и сразу перейдёт к следующему нику';
+        }
+      });
+
+      const doList = () => {
+        const price = priceEl.value.trim();
+        if (!price || Number(price) <= 0) {
+          priceEl.focus();
+          return;
+        }
+        const link = buildStartAuctionLink({
+          nftAddress: item.address,
+          beneficiaryAddress: state.wallet,
+          priceTon: price,
+          durationSec: Number(durationSelect.value),
+          isFixed: modeSelect.value === 'fixed',
+        });
+        state.doneSet.add(item.address);
+        window.open(link, '_blank', 'noopener');
+        state.conveyorIdx++;
+        render();
+      };
+
+      listBtn.onclick = doList;
+      priceEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          if (!priceEl.value.trim()) {
+            state.conveyorIdx++;
+            render();
+          } else {
+            doList();
+          }
+        }
+      });
+
+      document.getElementById('convPrev').onclick = () => {
+        if (state.conveyorIdx > 0) {
+          state.conveyorIdx--;
+          render();
+        }
+      };
+      document.getElementById('convSkip').onclick = () => {
+        state.conveyorIdx++;
+        render();
+      };
+      document.getElementById('convCancel').onclick = () => {
+        const link = buildCancelAuctionLink(item.address);
+        window.open(link, '_blank', 'noopener');
+      };
+    }
+
+    function renderGrid() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.usernames.filter((u) => u.name.toLowerCase().includes(q));
+
+      if (filtered.length === 0) {
+        gridView.innerHTML = `<div style="color:var(--text-muted);padding:20px;">Ничего не найдено по запросу "${state.search}".</div>`;
+        return;
+      }
+
+      gridView.innerHTML = '';
+      filtered.forEach((item) => {
+        const isDone = state.doneSet.has(item.address);
+        const card = document.createElement('div');
+        card.className = `nft-card${isDone ? ' done' : ''}`;
+
+        const tagHtml = isDone
+          ? '<span class="nft-tag tag-done">открыто</span>'
+          : item.sale
+            ? `<span class="nft-tag tag-sale">${item.sale}</span>`
+            : '<span class="nft-tag tag-free">NFT</span>';
+
+        card.innerHTML = `
+          <div class="nft-top">
+            <div class="nft-name">${item.name}</div>
+            ${tagHtml}
+          </div>
+          <div class="price-group">
+            <input type="number" step="any" min="1" placeholder="Цена в TON" />
+          </div>
+          <div class="net-hint">Укажи цену в TON</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" type="button">Выставить</button>
+            <button class="btn btn-danger btn-sm" type="button" title="Снять с продажи">Отмена</button>
+          </div>
+        `;
+
+        const inputEl = card.querySelector('input');
+        const hintEl = card.querySelector('.net-hint');
+        const [listBtn, cancelBtn] = card.querySelectorAll('button');
+
+        inputEl.addEventListener('input', () => {
+          const v = Number(inputEl.value);
+          hintEl.textContent = v > 0 ? `На руки: ~${(v * 0.95).toFixed(2)} TON` : 'Укажи цену в TON';
+        });
+
+        const triggerList = () => {
+          const price = inputEl.value.trim();
+          if (!price || Number(price) <= 0) {
+            inputEl.focus();
+            return;
+          }
+          const link = buildStartAuctionLink({
+            nftAddress: item.address,
+            beneficiaryAddress: state.wallet,
+            priceTon: price,
+            durationSec: Number(durationSelect.value),
+            isFixed: modeSelect.value === 'fixed',
+          });
+          state.doneSet.add(item.address);
+          window.open(link, '_blank', 'noopener');
+          updateStats();
+          card.classList.add('done');
+          const tag = card.querySelector('.nft-tag');
+          tag.className = 'nft-tag tag-done';
+          tag.textContent = 'открыто';
+        };
+
+        listBtn.onclick = triggerList;
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') triggerList();
+        });
+        cancelBtn.onclick = () => {
+          window.open(buildCancelAuctionLink(item.address), '_blank', 'noopener');
+        };
+
+        gridView.appendChild(card);
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      tabConveyor.classList.toggle('active', tab === 'conveyor');
+      tabGrid.classList.toggle('active', tab === 'grid');
+      render();
+    }
+
+    loadBtn.onclick = loadUsernames;
+    walletInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadUsernames();
+    });
+    tabConveyor.onclick = () => switchTab('conveyor');
+    tabGrid.onclick = () => switchTab('grid');
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
